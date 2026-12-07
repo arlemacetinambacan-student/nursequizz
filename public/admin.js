@@ -472,10 +472,12 @@ function autoSuggestAllScores() {
       ? normalizeText(currentEditingSubmission.answers[q.id])
       : '';
 
-    const isMatch = (q.acceptedAnswers || []).some(acc => {
-      const accNorm = normalizeText(acc);
-      return studentAns === accNorm || (accNorm.length > 5 && studentAns.includes(accNorm));
-    });
+    const isMatch = q.type === 'multiple-choice'
+      ? studentAns.length > 0 && studentAns === normalizeText((q.acceptedAnswers || [])[0])
+      : (q.acceptedAnswers || []).some(acc => {
+        const accNorm = normalizeText(acc);
+        return studentAns === accNorm || (accNorm.length > 5 && studentAns.includes(accNorm));
+      });
 
     setQuestionGrade(q.id, (isMatch && studentAns.length > 0) ? 1 : 0);
   });
@@ -563,6 +565,20 @@ function renderAnswerKeyTab() {
     }
 
     const official = (q.acceptedAnswers && q.acceptedAnswers[0]) ? q.acceptedAnswers[0] : '—';
+    if (q.type === 'multiple-choice') {
+      return `
+        <div class="nurse-card" style="padding: 1.25rem; margin-bottom: 1rem;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <span class="question-num">Item ${idx + 1} — Multiple Choice</span>
+          </div>
+          <p style="font-weight: 500; color: #1e293b; margin-bottom: 0.75rem;">${escapeHTML(q.text)}</p>
+          <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 0.65rem 1rem; border-radius: var(--radius-md);">
+            <span style="font-size: 0.75rem; font-weight: 700; color: #166534; text-transform: uppercase;">Correct choice:</span>
+            <div style="font-size: 1.05rem; font-weight: 700; color: #14532d; margin-top: 0.2rem;">${escapeHTML(official)}</div>
+          </div>
+        </div>
+      `;
+    }
     return `
       <div class="nurse-card" style="padding: 1.25rem; margin-bottom: 1rem;">
         <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">

@@ -255,7 +255,24 @@ function renderCurrentQuestion() {
   const pct = Math.round(((currentQuestionIndex + 1) / total) * 100);
   progressFillBar.style.width = `${pct}%`;
 
-  if (q.type === 'essay') {
+  if (q.type === 'multiple-choice') {
+    currentQuestionBadge.textContent = `Item ${currentQuestionIndex + 1}`;
+    currentQuestionPts.textContent = '1 Point';
+    currentAnswerLabel.textContent = 'Choose one answer:';
+    currentQuestionText.textContent = q.text;
+
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+    answerFieldWrapper.innerHTML = `
+      <div class="choice-list">
+        ${(q.choices || []).map((choice, i) => `
+          <label class="choice-option">
+            <input type="radio" name="mcChoice" value="${escapeQuizText(choice)}">
+            <span><strong>${letters[i] || ''}.</strong> ${escapeQuizText(choice)}</span>
+          </label>
+        `).join('')}
+      </div>
+    `;
+  } else if (q.type === 'essay') {
     // Essay Question (Part II - 5 Points)
     currentQuestionBadge.textContent = 'Part II. Essay';
     currentQuestionPts.textContent = '5 Points';
@@ -306,11 +323,13 @@ function renderCurrentQuestion() {
 
   // Re-bind current input element
   currentAnswerInput = document.getElementById('currentAnswerInput');
-  currentAnswerInput.value = '';
-  currentAnswerInput.focus();
+  if (currentAnswerInput) {
+    currentAnswerInput.value = '';
+    if (q.type !== 'multiple-choice') currentAnswerInput.focus();
+  }
 
   // For identification inputs, allow Enter key to submit to next question
-  if (q.type !== 'essay') {
+  if (q.type !== 'essay' && q.type !== 'multiple-choice' && currentAnswerInput) {
     currentAnswerInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -332,11 +351,26 @@ function renderCurrentQuestion() {
 // ---------------------------------------------------------
 // Handle Next Step / Progression
 // ---------------------------------------------------------
+function readCurrentAnswer() {
+  const q = quizData && quizData.questions ? quizData.questions[currentQuestionIndex] : null;
+  if (q && q.type === 'multiple-choice') {
+    const selected = document.querySelector('input[name="mcChoice"]:checked');
+    return selected ? selected.value.trim() : '';
+  }
+  return currentAnswerInput ? currentAnswerInput.value.trim() : '';
+}
+
+function escapeQuizText(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 function handleNextStep() {
   if (quizSubmitted) return;
-  const answerVal = currentAnswerInput.value.trim();
-  // Proceed immediately with entered answer (or blank if student skipped)
-  proceedToNextQuestion(answerVal);
+  proceedToNextQuestion(readCurrentAnswer());
 }
 
 // Save answer & advance to next question or finalize
@@ -378,10 +412,10 @@ function durationMsFor(question) {
 }
 
 function saveCurrentInput() {
-  if (!quizData || !quizData.questions || !currentAnswerInput) return;
+  if (!quizData || !quizData.questions) return;
   const currentQ = quizData.questions[currentQuestionIndex];
   if (!currentQ) return;
-  studentAnswers[currentQ.id] = currentAnswerInput.value.trim();
+  studentAnswers[currentQ.id] = readCurrentAnswer();
 }
 
 function unlockTimerAudio() {
@@ -495,15 +529,14 @@ async function submitQuiz(autoSubmitted = false) {
 
   if (timerInterval) clearInterval(timerInterval);
 
-  currentAnswerInput.disabled = true;
+  if (currentAnswerInput) currentAnswerInput.disabled = true;
   nextQuestionBtn.disabled = true;
   nextQuestionBtn.textContent = 'Submitting...';
 
-  // Make sure current input is recorded if submitted through modal
   if (quizData && quizData.questions && quizData.questions[currentQuestionIndex]) {
     const currentQ = quizData.questions[currentQuestionIndex];
     if (studentAnswers[currentQ.id] === undefined) {
-      studentAnswers[currentQ.id] = currentAnswerInput.value.trim();
+      studentAnswers[currentQ.id] = readCurrentAnswer();
     }
   }
 

@@ -12,70 +12,81 @@
     {
       "id": 1,
       "part": 1,
-      "type": "identification",
+      "type": "multiple-choice",
       "points": 1,
       "text": "The process of organizing food, water, supplies, and necessary services ahead of time to ensure that people are nourished when disasters happen.",
-      "acceptedAnswers": [
+      "choices": [
+        "Emergency Food Planning",
         "Nutrition Preparedness",
-        "Emergency Food Preparedness",
-        "Food Preparedness",
-        "Disaster Preparedness",
-        "Disaster Food Preparedness"
+        "Food Safety During Disasters",
+        "Rapid Nutrition Assessment"
+      ],
+      "acceptedAnswers": [
+        "Nutrition Preparedness"
       ]
     },
     {
       "id": 2,
       "part": 1,
-      "type": "identification",
+      "type": "multiple-choice",
       "points": 1,
       "text": "A process that involves deciding the amount and type of food needed, as well as how supplies should be stored and delivered during a crisis.",
-      "acceptedAnswers": [
+      "choices": [
+        "General Food Distribution",
+        "Nutrition Preparedness",
         "Emergency Food Planning",
-        "Food Planning",
-        "Food Logistics",
-        "Food Supply Management",
-        "Ration Planning",
-        "Food Logistics and Supply Management"
+        "Rapid Nutritional Response Plan"
+      ],
+      "acceptedAnswers": [
+        "Emergency Food Planning"
       ]
     },
     {
       "id": 3,
       "part": 1,
-      "type": "identification",
+      "type": "multiple-choice",
       "points": 1,
       "text": "Proper practices in preparing, handling, and storing meals to avoid contamination and illnesses, especially when clean water and electricity are limited.",
-      "acceptedAnswers": [
+      "choices": [
+        "Feeding During Emergencies",
+        "Therapeutic Feeding Programs",
         "Food Safety During Disasters",
-        "Food Safety",
-        "Food Hygiene",
-        "Food Sanitation",
-        "Food Hygiene and Safety"
+        "Supplementary Feeding Programs"
+      ],
+      "acceptedAnswers": [
+        "Food Safety During Disasters"
       ]
     },
     {
       "id": 4,
       "part": 1,
-      "type": "identification",
+      "type": "multiple-choice",
       "points": 1,
       "text": "An initial method used by health workers to quickly determine the nutritional condition and immediate needs of people affected by a disaster.",
+      "choices": [
+        "Clinical Assessment",
+        "Basic Assessment Approach",
+        "Biochemical Assessment",
+        "Rapid Nutrition Assessment"
+      ],
       "acceptedAnswers": [
-        "Rapid Nutrition Assessment",
-        "Initial Nutrition Assessment",
-        "Nutritional Screening",
-        "Rapid Assessment"
+        "Rapid Nutrition Assessment"
       ]
     },
     {
       "id": 5,
       "part": 1,
-      "type": "identification",
+      "type": "multiple-choice",
       "points": 1,
       "text": "A nutritional problem that occurs when the body does not receive enough essential vitamins and minerals, such as iron, iodine, and vitamin A.",
-      "acceptedAnswers": [
+      "choices": [
         "Micronutrient Deficiency",
-        "Hidden Hunger",
-        "Micronutrient Malnutrition",
-        "Vitamin and Mineral Deficiency"
+        "Vulnerable Population",
+        "Anthropometric Assessment",
+        "Clinical Assessment"
+      ],
+      "acceptedAnswers": [
+        "Micronutrient Deficiency"
       ]
     },
     {

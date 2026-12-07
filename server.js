@@ -107,7 +107,8 @@ app.get('/api/quiz/info', (req, res) => {
     points: q.points || 1,
     title: q.title || '',
     direction: q.direction || '',
-    text: q.text
+    text: q.text,
+    choices: q.type === 'multiple-choice' ? (q.choices || []) : undefined
   }));
 
   res.json({
@@ -174,6 +175,15 @@ app.post('/api/quiz/submit', async (req, res) => {
       if (q.type === 'essay') {
         grades[q.id] = 0;
         hasEssayPending = true;
+      } else if (q.type === 'multiple-choice') {
+        const studentNorm = normalizeAnswer(rawStudentAnswer);
+        const correctNorm = normalizeAnswer((q.acceptedAnswers || [])[0]);
+        if (studentNorm && studentNorm === correctNorm) {
+          grades[q.id] = maxPts;
+          totalScore += maxPts;
+        } else {
+          grades[q.id] = 0;
+        }
       } else {
         const studentNorm = normalizeAnswer(rawStudentAnswer);
         const isMatch = (q.acceptedAnswers || []).some(acc => {
